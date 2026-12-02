@@ -52,10 +52,9 @@ RUN ibek dev stamp && \
 ##### runtime preparation stage ################################################
 FROM developer AS runtime_prep
 
-# get the products from the build stage and reduce to runtime assets only
-# /python is created by uv and is needed in the runtime target
-# /epics/versions.json is the manifest of support module and python versions
-RUN ibek ioc extract-runtime-assets /assets /python /epics/versions.json
+# get the products from the build stage and reduce to runtime assets only;
+# these include the uv python folder and /epics/versions.json
+RUN ibek ioc extract-runtime-assets /assets
 
 ##### runtime stage ############################################################
 FROM ${RUNTIME} AS runtime
